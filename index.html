@@ -1,0 +1,191 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#090a12">
+<title>Painel Inteligente</title>
+
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  padding: 25px 19px;
+  background: #090a12;
+  color: #fff;
+  font-family: Arial, sans-serif;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 38px;
+}
+
+h1 {
+  font-size: 25px;
+  font-weight: 600;
+}
+
+.subtitle {
+  color: #858795;
+  font-size: 13px;
+  margin-top: 7px;
+}
+
+.clock {
+  color: #aaaaba;
+  font-size: 13px;
+}
+
+h2 {
+  font-size: 16px;
+  font-weight: 500;
+  margin-bottom: 17px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 13px;
+}
+
+.card {
+  min-height: 145px;
+  padding: 19px;
+  border: 1px solid #ffffff12;
+  border-radius: 21px;
+  background: #ffffff08;
+  color: white;
+  text-align: left;
+  cursor: pointer;
+  transition: .2s;
+}
+
+.card:active {
+  transform: scale(.96);
+}
+
+.card.active {
+  background: #24243a;
+  border-color: #7770b9;
+}
+
+.icon {
+  font-size: 25px;
+  margin-bottom: 25px;
+  display: block;
+  filter: grayscale(1);
+  opacity: .8;
+}
+
+.card.active .icon {
+  filter: none;
+  opacity: 1;
+}
+
+.name {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.state {
+  color: #858795;
+  font-size: 12px;
+  margin-top: 7px;
+}
+
+.card.active .state {
+  color: #b9a8ff;
+}
+
+.section {
+  margin-top: 34px;
+}
+
+footer {
+  margin-top: 45px;
+  text-align: center;
+  color: #555765;
+  font-size: 10px;
+  letter-spacing: 2px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div>
+    <h1>Minha Casa</h1>
+    <p class="subtitle">Painel inteligente</p>
+  </div>
+  <div class="clock" id="clock">00:00</div>
+</header>
+
+<h2>Dispositivos</h2>
+
+<div class="grid">
+
+  <button class="card" onclick="toggle(this)">
+    <span class="icon">💡</span>
+    <span class="name">Luz do quarto</span>
+    <p class="state">Desligada</p>
+  </button>
+
+  <button class="card" onclick="toggle(this)">
+    <span class="icon">🌈</span>
+    <span class="name">Fita LED</span>
+    <p class="state">Desligada</p>
+  </button>
+
+  <button class="card" onclick="toggle(this)">
+    <span class="icon">🔌</span>
+    <span class="name">Tomada</span>
+    <p class="state">Desligada</p>
+  </button>
+
+  <button class="card" onclick="toggle(this)">
+    <span class="icon">📺</span>
+    <span class="name">Televisão</span>
+    <p class="state">Desligada</p>
+  </button>
+
+</div>
+
+<footer>
+PAINEL INTELIGENTE
+</footer>
+
+<script>
+function toggle(card) {
+  card.classList.toggle("active");
+
+  const state = card.querySelector(".state");
+  const on = card.classList.contains("active");
+
+  state.textContent = on ? "Ligada" : "Desligada";
+}
+
+function updateClock() {
+  document.getElementById("clock").textContent =
+    new Date().toLocaleTimeString("pt-BR", {
+      hour: "2-digit",
+      minute: "2-digit"
+    });
+}
+
+updateClock();
+setInterval(updateClock, 1000);
+</script>
+
+</body>
+  </html>
+  

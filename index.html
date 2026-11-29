@@ -5,7 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#090a12">
-<title>Painel Inteligente</title>
+<title>Minha Casa</title>
 
 <style>
 * {
@@ -15,40 +15,41 @@
 }
 
 body {
-  min-height: 100vh;
-  padding: 25px 19px;
-  background: #090a12;
-  color: #fff;
+  background:
+    radial-gradient(ellipse at 50% 0%, #252448, #10111c 48%, #090a12);
+  color: white;
   font-family: Arial, sans-serif;
+  min-height: 100vh;
+  padding: 28px 20px;
 }
 
 header {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 38px;
+  margin-bottom: 35px;
 }
 
 h1 {
-  font-size: 25px;
+  font-size: 27px;
   font-weight: 600;
 }
 
 .subtitle {
-  color: #858795;
+  color: #9293a5;
   font-size: 13px;
   margin-top: 7px;
 }
 
 .clock {
-  color: #aaaaba;
-  font-size: 13px;
+  color: #aaaac0;
+  font-size: 14px;
 }
 
 h2 {
   font-size: 16px;
   font-weight: 500;
-  margin-bottom: 17px;
+  margin-bottom: 15px;
 }
 
 .grid {
@@ -58,11 +59,11 @@ h2 {
 }
 
 .card {
-  min-height: 145px;
+  background: #ffffff0a;
+  border: 1px solid #ffffff16;
+  border-radius: 20px;
   padding: 19px;
-  border: 1px solid #ffffff12;
-  border-radius: 21px;
-  background: #ffffff08;
+  min-height: 125px;
   color: white;
   text-align: left;
   cursor: pointer;
@@ -74,21 +75,14 @@ h2 {
 }
 
 .card.active {
-  background: #24243a;
-  border-color: #7770b9;
+  background: #292943;
+  border-color: #8580c7;
 }
 
 .icon {
   font-size: 25px;
-  margin-bottom: 25px;
   display: block;
-  filter: grayscale(1);
-  opacity: .8;
-}
-
-.card.active .icon {
-  filter: none;
-  opacity: 1;
+  margin-bottom: 20px;
 }
 
 .name {
@@ -97,26 +91,65 @@ h2 {
 }
 
 .state {
-  color: #858795;
   font-size: 12px;
+  color: #9293a5;
   margin-top: 7px;
 }
 
 .card.active .state {
-  color: #b9a8ff;
+  color: #c2b7ff;
 }
 
 .section {
-  margin-top: 34px;
+  margin-top: 32px;
+}
+
+.action {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 95px;
+}
+
+.action .icon {
+  margin: 0;
+}
+
+.action-text {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.action-text span:last-child {
+  color: #9293a5;
+  font-size: 12px;
+}
+
+.blue.active {
+  background: #142c50;
+  border-color: #398cff;
+}
+
+.white.active {
+  background: #34333b;
+  border-color: #e6e6ed;
+}
+
+.youtube.active,
+.netflix.active {
+  background: #401b20;
+  border-color: #e50914;
 }
 
 footer {
-  margin-top: 45px;
   text-align: center;
-  color: #555765;
+  margin-top: 42px;
+  color: #606174;
   font-size: 10px;
   letter-spacing: 2px;
 }
+
 </style>
 </head>
 
@@ -127,8 +160,11 @@ footer {
     <h1>Minha Casa</h1>
     <p class="subtitle">Painel inteligente</p>
   </div>
+
   <div class="clock" id="clock">00:00</div>
 </header>
+
+<!-- DISPOSITIVOS -->
 
 <h2>Dispositivos</h2>
 
@@ -141,12 +177,6 @@ footer {
   </button>
 
   <button class="card" onclick="toggle(this)">
-    <span class="icon">🌈</span>
-    <span class="name">Fita LED</span>
-    <p class="state">Desligada</p>
-  </button>
-
-  <button class="card" onclick="toggle(this)">
     <span class="icon">🔌</span>
     <span class="name">Tomada</span>
     <p class="state">Desligada</p>
@@ -154,24 +184,102 @@ footer {
 
   <button class="card" onclick="toggle(this)">
     <span class="icon">📺</span>
-    <span class="name">Televisão</span>
+    <span class="name">Ligar TV</span>
     <p class="state">Desligada</p>
   </button>
 
 </div>
 
+<!-- ILUMINAÇÃO -->
+
+<div class="section">
+
+<h2>Iluminação</h2>
+
+<div class="grid">
+
+  <button class="card action" onclick="toggle(this)">
+    <span class="icon">💡</span>
+    <span class="action-text">
+      <span class="name">Iluminação</span>
+      <span class="state">Desligada</span>
+    </span>
+  </button>
+
+  <button class="card action white" onclick="selectLight(this)">
+    <span class="icon">☀️</span>
+    <span class="action-text">
+      <span class="name">Luz branca</span>
+      <span>Cor branca</span>
+    </span>
+  </button>
+
+  <button class="card action blue" onclick="selectLight(this)">
+    <span class="icon">🔵</span>
+    <span class="action-text">
+      <span class="name">Luz azul</span>
+      <span>Cor azul</span>
+    </span>
+  </button>
+
+</div>
+</div>
+
+<!-- TELEVISÃO -->
+
+<div class="section">
+
+<h2>Televisão</h2>
+
+<div class="grid">
+
+  <button class="card action youtube" onclick="tvAction('YouTube')">
+    <span class="icon">▶️</span>
+    <span class="action-text">
+      <span class="name">YouTube</span>
+      <span>Abrir na TV</span>
+    </span>
+  </button>
+
+  <button class="card action netflix" onclick="tvAction('Netflix')">
+    <span class="icon">🎬</span>
+    <span class="action-text">
+      <span class="name">Netflix</span>
+      <span>Abrir na TV</span>
+    </span>
+  </button>
+
+</div>
+</div>
+
 <footer>
-PAINEL INTELIGENTE
+PAINEL INTELIGENTE · 2026
 </footer>
 
 <script>
+
 function toggle(card) {
   card.classList.toggle("active");
 
   const state = card.querySelector(".state");
-  const on = card.classList.contains("active");
 
-  state.textContent = on ? "Ligada" : "Desligada";
+  if (state) {
+    state.textContent =
+      card.classList.contains("active")
+      ? "Ligada"
+      : "Desligada";
+  }
+}
+
+function selectLight(card) {
+  document.querySelectorAll(".white, .blue")
+    .forEach(item => item.classList.remove("active"));
+
+  card.classList.add("active");
+}
+
+function tvAction(app) {
+  alert(app + ": falta conectar o controle da TV.");
 }
 
 function updateClock() {
@@ -184,8 +292,8 @@ function updateClock() {
 
 updateClock();
 setInterval(updateClock, 1000);
+
 </script>
 
 </body>
-  </html>
-  
+</html>
